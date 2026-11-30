@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Configuración local y claves: nunca al repositorio
+.env
+*.json.secreto
+firebase-*.json
+
+# Datos locales
+db.sqlite3
+media/
+staticfiles/
+
+# Editores
+.idea/
+.vscode/
+.DS_Store

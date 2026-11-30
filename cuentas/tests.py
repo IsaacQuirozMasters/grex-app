@@ -1,0 +1,75 @@
+from django.test import TestCase
+
+from nucleo.pruebas import CLAVE, cliente_de, preparar
+
+from .models import Usuario
+
+
+class RegistroYAccesoTests(TestCase):
+    def setUp(self):
+        self.d = preparar()
+
+    def _registro(self, **cambios):
+        datos = {
+            "codigo_iglesia": self.d.iglesia.codigo,
+            "telefono": "998 123 4567",
+            "nombre": "Laura",
+            "password": "una-clave-larga-123",
+            "acepta_aviso_privacidad": True,
+        }
+        datos.update(cambios)
+        return cliente_de().post("/api/registro/", datos, format="json")
+
+    def test_registro_sin_consentimiento_se_rechaza(self):
+        respuesta = self._registro(acepta_aviso_privacidad=False)
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertFalse(Usuario.objects.filter(telefono="9981234567").exists())
+
+    def test_registro_queda_pendiente_y_guarda_el_consentimiento(self):
+        respuesta = self._registro()
+        self.assertEqual(respuesta.status_code, 201)
+        nueva = Usuario.objects.get(telefono="9981234567")
+        self.assertFalse(nueva.aprobado)
+        self.assertIsNotNone(nueva.consentimiento_privacidad)
+        self.assertEqual(nueva.iglesia, self.d.iglesia)
+
+    def test_registro_con_codigo_invalido(self):
+        self.assertEqual(self._registro(codigo_iglesia="NOEXISTE").status_code, 400)
+
+    def test_cuenta_no_aprobada_no_ve_nada(self):
+        respuesta = cliente_de(self.d.pendiente).get("/api/eventos/")
+        self.assertEqual(respuesta.status_code, 403)
+
+    def test_cuenta_no_aprobada_si_puede_ver_su_estado(self):
+        respuesta = cliente_de(self.d.pendiente).get("/api/yo/")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertFalse(respuesta.json()["aprobado"])
+
+    def test_iniciar_sesion_con_telefono(self):
+        respuesta = cliente_de().post(
+            "/api/auth/token/", {"telefono": "100-000-0003", "password": CLAVE}, format="json"
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn("token", respuesta.json())
+
+    def test_solo_los_pastores_ven_y_aprueban_solicitudes(self):
+        self.assertEqual(cliente_de(self.d.daniel).get("/api/miembros/").status_code, 403)
+
+        pastor = cliente_de(self.d.pastor)
+        pendientes = pastor.get("/api/miembros/").json()["results"]
+        self.assertEqual([p["id"] for p in pendientes], [self.d.pendiente.id])
+
+        self.assertEqual(pastor.post(f"/api/miembros/{self.d.pendiente.id}/aprobar/").status_code, 200)
+        self.d.pendiente.refresh_from_db()
+        self.assertTrue(self.d.pendiente.aprobado)
+
+    def test_un_pastor_no_aprueba_cuentas_de_otra_iglesia(self):
+        ajeno = Usuario.objects.create_user(
+            telefono="2000000002", password=CLAVE, first_name="Ajeno", iglesia=self.d.otra_iglesia
+        )
+        respuesta = cliente_de(self.d.pastor).post(f"/api/miembros/{ajeno.id}/aprobar/")
+        self.assertEqual(respuesta.status_code, 404)
+
+    def test_el_historial_no_guarda_contrasenas(self):
+        campos = {campo.name for campo in Usuario.historial.model._meta.get_fields()}
+        self.assertNotIn("password", campos)
