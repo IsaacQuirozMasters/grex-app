@@ -1,0 +1,14 @@
+{
+  "id": 8,
+  "tipo": "talento",
+  "ministerio": 2,
+  "fecha": "2026-12-05",
+  "asignado": {
+    "id": 3,
+    "nombre": "Daniel"
+  },
+  "comentario": "Tamales",
+  "hecho": false,
+  "hecho_en": null,
+  "es_mio": true
+}

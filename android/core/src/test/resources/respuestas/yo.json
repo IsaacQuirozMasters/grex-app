@@ -1,0 +1,18 @@
+{
+  "id": 3,
+  "nombre": "Daniel",
+  "first_name": "Daniel",
+  "last_name": "",
+  "telefono": "5500000003",
+  "rol": "miembro",
+  "es_pastoral": false,
+  "iglesia": {
+    "id": 1,
+    "nombre": "Iglesia de prueba"
+  },
+  "ministerios": [],
+  "fecha_nacimiento": null,
+  "mostrar_cumpleanos": false,
+  "mostrar_anio_nacimiento": false,
+  "aprobado": true
+}

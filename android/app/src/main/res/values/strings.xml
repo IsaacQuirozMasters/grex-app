@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Todos los textos de la app. El español es el idioma base; para inglés se
+    agrega res/values-en/strings.xml con las mismas claves (decisión D-021).
+-->
+<resources>
+    <string name="app_name">Grex</string>
+
+    <!-- Comunes -->
+    <string name="accion_reintentar">Intentar de nuevo</string>
+    <string name="accion_volver">Volver</string>
+    <string name="accion_actualizar">Actualizar</string>
+
+    <!-- Bienvenida -->
+    <string name="bienvenida_titulo">Bienvenido</string>
+    <string name="bienvenida_texto">Calendario, tareas y anuncios de tu iglesia en un solo lugar.</string>
+    <string name="bienvenida_entrar">Entrar como miembro</string>
+    <string name="bienvenida_codigo">Tengo un código de invitación</string>
+    <string name="bienvenida_nuevo">¿Eres nuevo?</string>
+    <string name="bienvenida_pedir_cuenta">Pedir mi cuenta</string>
+
+    <!-- Iniciar sesión -->
+    <string name="sesion_titulo">Entrar</string>
+    <string name="sesion_telefono">Número de celular</string>
+    <string name="sesion_telefono_ayuda">A 10 dígitos</string>
+    <string name="sesion_contrasena">Contraseña</string>
+    <string name="sesion_entrar">Entrar</string>
+
+    <!-- Pedir cuenta -->
+    <string name="registro_titulo">Pedir mi cuenta</string>
+    <string name="registro_texto">Un pastor revisará tu solicitud antes de que puedas ver el calendario y tus tareas.</string>
+    <string name="registro_codigo">Código de tu iglesia</string>
+    <string name="registro_codigo_ayuda">Te lo da tu pastor</string>
+    <string name="registro_nombre">Nombre</string>
+    <string name="registro_apellidos">Apellidos (opcional)</string>
+    <string name="registro_contrasena_ayuda">Mínimo 8 caracteres</string>
+    <string name="registro_aviso">Acepto el aviso de privacidad. Mis datos de fe y de salud se tratan como datos sensibles.</string>
+    <string name="registro_enviar">Enviar solicitud</string>
+    <string name="registro_listo">¡Listo!</string>
+    <string name="registro_volver">Volver al inicio</string>
+
+    <!-- Cuenta en revisión -->
+    <string name="revision_titulo">Tu cuenta está en revisión</string>
+    <string name="revision_texto">Un pastor la aprobará pronto. Cuando esté lista podrás ver el calendario, tus tareas y los anuncios.</string>
+    <string name="revision_revisar">Ya me aprobaron, revisar</string>
+    <string name="revision_aun_no">Todavía está en revisión. Intenta más tarde.</string>
+    <string name="revision_salir">Cerrar sesión</string>
+
+    <!-- Oyentes -->
+    <string name="oyente_codigo_titulo">Código de invitación</string>
+    <string name="oyente_codigo_texto">Escribe el código que te compartieron para ver los horarios de la iglesia.</string>
+    <string name="oyente_codigo_campo">Código</string>
+    <string name="oyente_ver">Ver horarios</string>
+    <string name="oyente_invitado">Invitado</string>
+    <string name="oyente_proximos">Próximos eventos</string>
+    <string name="oyente_anuncios">Anuncios</string>
+    <string name="oyente_sin_eventos">No hay eventos en los próximos días.</string>
+    <string name="oyente_nota">Como invitado ves horarios y eventos. Los nombres de quienes participan solo los ven los miembros.</string>
+    <string name="oyente_codigo_invalido">Ese código no existe. Revísalo con quien te lo compartió.</string>
+
+    <!-- Pestañas -->
+    <string name="pestana_inicio">Inicio</string>
+    <string name="pestana_calendario">Calendario</string>
+    <string name="pestana_tareas">Mis tareas</string>
+    <string name="pestana_anuncios">Anuncios</string>
+
+    <!-- Inicio -->
+    <string name="inicio_hola">Hola, %1$s</string>
+    <string name="inicio_semana">Semana del %1$s al %2$s</string>
+    <string name="inicio_hoy">Hoy · %1$s</string>
+    <string name="inicio_te_toca_limpieza">Te toca la limpieza</string>
+    <string name="inicio_te_toca_talento">Te toca el talento</string>
+    <string name="inicio_sin_hora">Sin hora fija: hazla cuando puedas hoy.</string>
+    <string name="inicio_ya_la_hice">Ya la hice</string>
+    <string name="inicio_hecha">Hecha</string>
+    <string name="inicio_deshacer">Deshacer</string>
+    <string name="inicio_proximo_culto">Próximo culto · %1$s</string>
+    <string name="inicio_tu_puesto">Tu puesto: %1$s</string>
+    <string name="inicio_confirmar">Confirmar</string>
+    <string name="inicio_pedir_cambio">Pedir cambio</string>
+    <string name="inicio_ver_orden">Ver orden del culto</string>
+    <string name="inicio_talento">Talento · %1$s</string>
+    <string name="inicio_vas_a_cocinar">Vas a cocinar: %1$s</string>
+    <string name="inicio_escribe_platillo">Escribe qué vas a cocinar</string>
+    <string name="inicio_nada">Esta semana no tienes tareas ni puestos. ¡Nos vemos en el culto!</string>
+    <string name="inicio_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Estados de un puesto -->
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_confirmado">Confirmado</string>
+    <string name="estado_cambio">Pidió cambio</string>
+    <string name="estado_no_asistira">No asistirá</string>
+
+    <!-- Calendario -->
+    <string name="calendario_titulo">Calendario</string>
+    <string name="calendario_anterior">Semana anterior</string>
+    <string name="calendario_siguiente">Semana siguiente</string>
+    <string name="calendario_vacio">No hay nada en el calendario esta semana.</string>
+    <string name="calendario_limpieza">Limpieza</string>
+    <string name="calendario_talento">Talento</string>
+    <string name="calendario_te_toca">Sin hora · Te toca a ti</string>
+    <string name="calendario_ayuno">%1$d de %2$d turnos cubiertos</string>
+    <string name="calendario_cumple">Cumpleaños de %1$s</string>
+    <string name="calendario_todo_el_dia">Todo el día</string>
+    <string name="calendario_tu_puesto">%1$s · Tu puesto: %2$s</string>
+
+    <!-- Detalle del culto -->
+    <string name="culto_tu_puesto">Tu puesto</string>
+    <string name="culto_orden">Orden del culto</string>
+    <string name="culto_sin_asignar">Sin asignar</string>
+    <string name="culto_tu">Tú</string>
+    <string name="culto_no_podre">¿No podrás asistir? Avísale a tu líder</string>
+
+    <!-- Avisar que no asistiré -->
+    <string name="avisar_titulo">Avisar que no asistiré</string>
+    <string name="avisar_privado">Solo lo verá tu líder. Dar el motivo es opcional.</string>
+    <string name="avisar_motivo">Motivo (opcional)</string>
+    <string name="motivo_trabajo">Trabajo</string>
+    <string name="motivo_salud">Salud</string>
+    <string name="motivo_viaje">Viaje</string>
+    <string name="motivo_no_decir">Prefiero no decir</string>
+    <string name="avisar_comentario">Comentario (opcional)</string>
+    <string name="avisar_cubrir">Pedir que alguien cubra mi puesto</string>
+    <string name="avisar_cubrir_puesto">Pedir que alguien cubra mi puesto de %1$s</string>
+    <string name="avisar_caracteres">%1$d de %2$d</string>
+    <string name="avisar_enviar">Enviar aviso</string>
+
+    <!-- Mis tareas -->
+    <string name="tareas_titulo">Mis tareas</string>
+    <string name="tareas_subtitulo">Lo que te toca en las próximas semanas</string>
+    <string name="tareas_hoy">Hoy, %1$s</string>
+    <string name="tareas_limpieza">Limpieza · %1$s</string>
+    <string name="tareas_talento">Talento · %1$s</string>
+    <string name="tareas_titulo_limpieza">Limpieza del templo</string>
+    <string name="tareas_titulo_talento">Te toca el talento</string>
+    <string name="tareas_ya_la_hice">Ya la hice</string>
+    <string name="tareas_ya_lo_entregue">Ya lo entregué</string>
+    <string name="tareas_privado">Solo tú y tu líder ven si ya está hecho.</string>
+    <string name="tareas_que_cocinaras">¿Qué vas a cocinar?</string>
+    <string name="tareas_ejemplo_platillo">Ej. tamales y atole</string>
+    <string name="tareas_guardar">Guardar</string>
+    <string name="tareas_ya_anotados">Ya anotados</string>
+    <!-- Día · persona: platillo. Por ejemplo «Sábado 12 · Rosa: Enchiladas». -->
+    <string name="tareas_anotado">%1$s · %2$s: %3$s</string>
+    <string name="tareas_vacio">No tienes turnos de limpieza ni de talento por ahora.</string>
+
+    <!-- Anuncios -->
+    <string name="anuncios_titulo">Anuncios</string>
+    <string name="anuncios_subtitulo">Para toda la iglesia y tus ministerios</string>
+    <string name="anuncios_toda">Toda la iglesia</string>
+    <string name="anuncios_ministerios">Tus ministerios</string>
+    <string name="anuncios_vence">Vence el %1$s</string>
+    <string name="anuncios_cuando">%1$s · %2$s</string>
+    <string name="anuncios_flyer">Tiene flyer (pronto se podrá ver aquí)</string>
+    <string name="anuncios_vacio">No hay anuncios por ahora.</string>
+</resources>

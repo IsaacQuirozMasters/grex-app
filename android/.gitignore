@@ -1,0 +1,22 @@
+# Lo genera Android Studio con la ruta del SDK de cada computadora
+local.properties
+
+# Compilación
+.gradle/
+.kotlin/
+build/
+captures/
+*.apk
+*.aab
+
+# Android Studio
+.idea/
+*.iml
+
+# Llaves para firmar la app: nunca al repositorio
+*.jks
+*.keystore
+keystore.properties
+
+# Configuración de Firebase (se agrega en la fase de notificaciones)
+google-services.json

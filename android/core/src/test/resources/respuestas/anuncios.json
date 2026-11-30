@@ -1,0 +1,23 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 2,
+      "titulo": "Campaña evangelística",
+      "cuerpo": "",
+      "fecha_evento": "2026-12-19T17:00:00-06:00",
+      "para_toda_la_iglesia": true,
+      "ministerios": [],
+      "visible_oyentes": true,
+      "vence": "2026-12-19",
+      "flyer": null,
+      "publicado_por": {
+        "id": 1,
+        "nombre": "Pastor"
+      },
+      "creado": "2026-11-30T13:01:23.913819-06:00"
+    }
+  ]
+}

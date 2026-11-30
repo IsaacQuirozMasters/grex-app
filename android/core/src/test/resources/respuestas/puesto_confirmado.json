@@ -1,0 +1,11 @@
+{
+  "id": 3,
+  "nombre": "Lectura",
+  "orden": 2,
+  "asignado": {
+    "id": 3,
+    "nombre": "Daniel"
+  },
+  "estado": "confirmado",
+  "es_mio": true
+}

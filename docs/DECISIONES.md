@@ -107,6 +107,41 @@ Dar el motivo no es obligatorio, para que no se vuelva un control. La
 notificación al líder solo dice quién no asistirá; el motivo se ve dentro de
 la app.
 
+## D-018 · Un solo repositorio para servidor, app y documentos (30/11/2026)
+
+El servidor está en `servidor/`, la app en `android/` y los documentos en
+`docs/`. Un cambio en la API y su cambio en la app van en el mismo commit, y
+quien continúe el proyecto encuentra todo en un lugar.
+
+## D-019 · Cómo está armada la app de Android (30/11/2026)
+
+- Un módulo `core` en Kotlin puro (modelos, cliente de la API, errores) y el
+  módulo `app` con las pantallas. Así `core` se puede llevar a iPhone con
+  Compose Multiplatform sin reescribirlo (D-003).
+- Ktor como cliente HTTP y kotlinx.serialization para el JSON: los dos
+  funcionan en Android y en iPhone.
+- Las piezas se arman a mano en `Contenedor.kt`, sin Hilt ni Koin: para una
+  app de este tamaño es más fácil de leer y de mantener.
+- Las versiones de las librerías se fijaron en una combinación conocida que
+  funciona junta (`gradle/libs.versions.toml`). Se actualizan con calma, de
+  una en una.
+- El token de la sesión se guarda en DataStore y no viaja en los respaldos del
+  teléfono (`allowBackup="false"`). Si el servidor rechaza el token (por
+  ejemplo, porque el pastor dio de baja la cuenta), la app lo borra y regresa
+  a la bienvenida.
+
+## D-020 · Identificador de la app provisional: `app.grex` (30/11/2026)
+
+El `applicationId` debe coincidir con un dominio propio. Se usa `app.grex`
+mientras se decide y registra el dominio. Hay que cambiarlo **antes** de
+publicar en Google Play: después ya no se puede.
+
+## D-021 · Textos en `strings.xml` desde el inicio (30/11/2026)
+
+Ningún texto va escrito dentro del código. El español es el idioma base; para
+ofrecer la app en inglés se agrega `res/values-en/strings.xml` con las mismas
+claves, sin tocar las pantallas.
+
 ---
 
 ## Pendientes
@@ -117,3 +152,5 @@ la app.
 - Probar el envío con Firebase (D-014)
 - Fase 2: ¿una hermana como segunda moderadora de peticiones? ¿Los oyentes
   podrán enviar peticiones?
+- Compilar la app en Android Studio y probarla en un teléfono (D-019)
+- Elegir el dominio y el identificador definitivo de la app (D-020)

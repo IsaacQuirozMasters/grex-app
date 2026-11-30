@@ -1,0 +1,36 @@
+{
+  "iglesia": "Iglesia de prueba",
+  "eventos": [
+    {
+      "id": 2,
+      "tipo": "oracion",
+      "titulo": "Culto de oración",
+      "inicio": "2026-12-02T19:00:00-06:00",
+      "fin": "2026-12-02T20:30:00-06:00"
+    },
+    {
+      "id": 3,
+      "tipo": "vigilia",
+      "titulo": "Vigilia",
+      "inicio": "2026-12-04T22:00:00-06:00",
+      "fin": null
+    },
+    {
+      "id": 1,
+      "tipo": "culto",
+      "titulo": "Culto general",
+      "inicio": "2026-12-06T09:00:00-06:00",
+      "fin": "2026-12-06T11:00:00-06:00"
+    }
+  ],
+  "anuncios": [
+    {
+      "id": 2,
+      "titulo": "Campaña evangelística",
+      "cuerpo": "",
+      "fecha_evento": "2026-12-19T17:00:00-06:00",
+      "vence": "2026-12-19",
+      "flyer": null
+    }
+  ]
+}

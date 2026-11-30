@@ -1,0 +1,38 @@
+[
+  {
+    "id": 5,
+    "nombre": "Alabanza",
+    "tipo": "alabanza",
+    "descripcion": ""
+  },
+  {
+    "id": 3,
+    "nombre": "Damas",
+    "tipo": "damas",
+    "descripcion": ""
+  },
+  {
+    "id": 6,
+    "nombre": "Evangelismo",
+    "tipo": "evangelismo",
+    "descripcion": ""
+  },
+  {
+    "id": 4,
+    "nombre": "Intercesión",
+    "tipo": "intercesion",
+    "descripcion": ""
+  },
+  {
+    "id": 1,
+    "nombre": "Limpieza",
+    "tipo": "limpieza",
+    "descripcion": ""
+  },
+  {
+    "id": 2,
+    "nombre": "Talentos",
+    "tipo": "talentos",
+    "descripcion": ""
+  }
+]

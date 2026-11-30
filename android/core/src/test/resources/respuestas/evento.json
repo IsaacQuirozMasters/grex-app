@@ -1,0 +1,78 @@
+{
+  "id": 1,
+  "tipo": "culto",
+  "titulo": "Culto general",
+  "descripcion": "",
+  "inicio": "2026-12-06T09:00:00-06:00",
+  "fin": "2026-12-06T11:00:00-06:00",
+  "ministerio": null,
+  "puestos": [
+    {
+      "id": 1,
+      "nombre": "Dirección",
+      "orden": 0,
+      "asignado": {
+        "id": 7,
+        "nombre": "Luis"
+      },
+      "estado": "confirmado",
+      "es_mio": false
+    },
+    {
+      "id": 2,
+      "nombre": "Alabanza",
+      "orden": 1,
+      "asignado": {
+        "id": 6,
+        "nombre": "Carmen"
+      },
+      "estado": "confirmado",
+      "es_mio": false
+    },
+    {
+      "id": 3,
+      "nombre": "Lectura",
+      "orden": 2,
+      "asignado": {
+        "id": 3,
+        "nombre": "Daniel"
+      },
+      "estado": "pendiente",
+      "es_mio": true
+    },
+    {
+      "id": 4,
+      "nombre": "Ofrenda",
+      "orden": 3,
+      "asignado": {
+        "id": 5,
+        "nombre": "Pedro"
+      },
+      "estado": "confirmado",
+      "es_mio": false
+    },
+    {
+      "id": 5,
+      "nombre": "Predicación",
+      "orden": 4,
+      "asignado": {
+        "id": 1,
+        "nombre": "Pastor"
+      },
+      "estado": "confirmado",
+      "es_mio": false
+    },
+    {
+      "id": 6,
+      "nombre": "Ujieres",
+      "orden": 5,
+      "asignado": {
+        "id": 9,
+        "nombre": "Juan"
+      },
+      "estado": "pendiente",
+      "es_mio": false
+    }
+  ],
+  "ayuno": null
+}

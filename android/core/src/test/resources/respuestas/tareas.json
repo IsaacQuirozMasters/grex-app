@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-11-30",
+    "asignado": {
+      "id": 3,
+      "nombre": "Daniel"
+    },
+    "comentario": "",
+    "hecho": false,
+    "hecho_en": null,
+    "es_mio": true
+  },
+  {
+    "id": 2,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-12-01",
+    "asignado": {
+      "id": 4,
+      "nombre": "Rosa"
+    },
+    "comentario": "",
+    "es_mio": false
+  },
+  {
+    "id": 3,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-12-02",
+    "asignado": {
+      "id": 5,
+      "nombre": "Pedro"
+    },
+    "comentario": "",
+    "es_mio": false
+  },
+  {
+    "id": 4,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-12-03",
+    "asignado": {
+      "id": 6,
+      "nombre": "Carmen"
+    },
+    "comentario": "",
+    "es_mio": false
+  },
+  {
+    "id": 5,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-12-04",
+    "asignado": {
+      "id": 7,
+      "nombre": "Luis"
+    },
+    "comentario": "",
+    "es_mio": false
+  },
+  {
+    "id": 6,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-12-05",
+    "asignado": {
+      "id": 8,
+      "nombre": "Ana"
+    },
+    "comentario": "",
+    "es_mio": false
+  },
+  {
+    "id": 8,
+    "tipo": "talento",
+    "ministerio": 2,
+    "fecha": "2026-12-05",
+    "asignado": {
+      "id": 3,
+      "nombre": "Daniel"
+    },
+    "comentario": "",
+    "hecho": false,
+    "hecho_en": null,
+    "es_mio": true
+  },
+  {
+    "id": 7,
+    "tipo": "limpieza",
+    "ministerio": 1,
+    "fecha": "2026-12-06",
+    "asignado": null,
+    "comentario": "",
+    "es_mio": false
+  },
+  {
+    "id": 9,
+    "tipo": "talento",
+    "ministerio": 2,
+    "fecha": "2026-12-12",
+    "asignado": {
+      "id": 4,
+      "nombre": "Rosa"
+    },
+    "comentario": "Enchiladas",
+    "es_mio": false
+  },
+  {
+    "id": 10,
+    "tipo": "talento",
+    "ministerio": 2,
+    "fecha": "2026-12-19",
+    "asignado": {
+      "id": 5,
+      "nombre": "Pedro"
+    },
+    "comentario": "Pozole",
+    "es_mio": false
+  },
+  {
+    "id": 11,
+    "tipo": "talento",
+    "ministerio": 2,
+    "fecha": "2026-12-26",
+    "asignado": null,
+    "comentario": "",
+    "es_mio": false
+  }
+]

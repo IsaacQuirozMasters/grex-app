@@ -42,7 +42,8 @@ def _bool(nombre, por_defecto=False):
 
 SECRET_KEY = os.environ.get("SECRET_KEY", "solo-para-desarrollo-cambiala-en-el-servidor")
 DEBUG = _bool("DEBUG", False)
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
+# 10.0.2.2 es la computadora vista desde el emulador de Android.
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,10.0.2.2").split(",") if h.strip()]
 
 
 # --- Aplicaciones ----------------------------------------------------------
