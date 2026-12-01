@@ -141,7 +141,7 @@ fun InicioPantalla(
 
     when (val e = estado) {
         Estado.Cargando -> Cargando(modifier)
-        is Estado.Fallo -> ErrorConReintento(e.mensaje, { vm.cargar() }, modifier)
+        is Estado.Fallo -> ErrorConReintento(e.mensaje, { vm.cargar() }, modifier, alCerrarSesion = alCerrarSesion)
         is Estado.Listo -> if (e.datos.yo.aprobado) {
             ContenidoInicio(
                 datos = e.datos,

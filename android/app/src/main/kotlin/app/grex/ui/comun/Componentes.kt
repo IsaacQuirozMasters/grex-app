@@ -27,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +48,16 @@ fun Cargando(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun ErrorConReintento(mensaje: String, alReintentar: () -> Unit, modifier: Modifier = Modifier) {
+fun ErrorConReintento(
+    mensaje: String,
+    alReintentar: () -> Unit,
+    modifier: Modifier = Modifier,
+    // Si se pasa, también se ofrece cerrar sesión. Sin esto, un error que no se
+    // quita con reintentar (por ejemplo, una cuenta sin iglesia) deja a la
+    // persona atrapada, porque el botón normal de cerrar sesión está en la
+    // pantalla que no pudo cargar.
+    alCerrarSesion: (() -> Unit)? = null,
+) {
     Column(
         modifier = modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
@@ -56,6 +66,9 @@ fun ErrorConReintento(mensaje: String, alReintentar: () -> Unit, modifier: Modif
         Text(mensaje, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(16.dp))
         Button(onClick = alReintentar) { Text(stringResource(R.string.accion_reintentar)) }
+        if (alCerrarSesion != null) {
+            TextButton(onClick = alCerrarSesion) { Text(stringResource(R.string.inicio_cerrar_sesion)) }
+        }
     }
 }
 
