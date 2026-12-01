@@ -54,15 +54,20 @@ class EsMiembroAprobado(BasePermission):
     """
 
     message = "Tu cuenta todavía no ha sido aprobada por un pastor."
+    mensaje_sin_iglesia = "Esta cuenta no pertenece a ninguna iglesia."
 
     def has_permission(self, request, view):
         usuario = request.user
-        return bool(
-            usuario
-            and usuario.is_authenticated
-            and getattr(usuario, "aprobado", False)
-            and getattr(usuario, "iglesia_id", None)
-        )
+        if not (usuario and usuario.is_authenticated and getattr(usuario, "aprobado", False)):
+            return False
+        if not getattr(usuario, "iglesia_id", None):
+            # Pasa con el administrador técnico (superusuario): está aprobado pero
+            # no es de ninguna iglesia. Sin este mensaje la app le decía «no ha
+            # sido aprobada», y eso confunde. DRF crea un permiso nuevo en cada
+            # petición, así que cambiar el mensaje aquí no afecta a otras.
+            self.message = self.mensaje_sin_iglesia
+            return False
+        return True
 
 
 class EsPastoral(EsMiembroAprobado):

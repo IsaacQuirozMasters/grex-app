@@ -40,6 +40,17 @@ class RegistroYAccesoTests(TestCase):
         respuesta = cliente_de(self.d.pendiente).get("/api/eventos/")
         self.assertEqual(respuesta.status_code, 403)
 
+    def test_cuenta_no_aprobada_dice_que_espera_aprobacion(self):
+        respuesta = cliente_de(self.d.pendiente).get("/api/eventos/")
+        self.assertIn("no ha sido aprobada", respuesta.json()["detail"])
+
+    def test_cuenta_sin_iglesia_no_ve_nada_y_lo_dice(self):
+        # El administrador técnico está aprobado pero no es de ninguna iglesia.
+        admin = Usuario.objects.create_superuser(telefono="9990000000", password=CLAVE, first_name="Admin")
+        respuesta = cliente_de(admin).get("/api/eventos/")
+        self.assertEqual(respuesta.status_code, 403)
+        self.assertEqual(respuesta.json()["detail"], "Esta cuenta no pertenece a ninguna iglesia.")
+
     def test_cuenta_no_aprobada_si_puede_ver_su_estado(self):
         respuesta = cliente_de(self.d.pendiente).get("/api/yo/")
         self.assertEqual(respuesta.status_code, 200)

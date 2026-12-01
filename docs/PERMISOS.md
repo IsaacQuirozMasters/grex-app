@@ -33,6 +33,9 @@ Notas:
 
 - Una cuenta nueva no ve nada hasta que un pastor la aprueba. Solo puede
   consultar `/api/yo/` para saber que sigue en revisión.
+- Una cuenta que no pertenece a ninguna iglesia, como el administrador
+  técnico (superusuario), tampoco ve nada en la API, y el servidor se lo dice
+  con un mensaje propio. Para probar la app se usa una cuenta de iglesia.
 - Las notificaciones de un aviso de inasistencia nunca incluyen el motivo.
 - En el panel web, cada pastor ve solo su iglesia. Solo el superusuario (el
   administrador técnico) ve todas.
