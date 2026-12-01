@@ -6,11 +6,16 @@ sin tocar datos reales:
     python manage.py cargar_demo
 
 Solo corre con DEBUG=True, para no meter datos falsos en el servidor real.
+
+También crea el grupo «Pastores» (con `preparar_grupos`) y mete en él al
+Pastor y al Copastor, para que puedan entrar al panel sin pasos extra.
 """
 
 from datetime import datetime, time, timedelta
 
 from django.conf import settings
+from django.contrib.auth.models import Group
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
@@ -58,6 +63,9 @@ class Command(BaseCommand):
 
         pastor = persona("Pastor", "5500000001", Usuario.Rol.PASTOR, is_staff=True)
         copastor = persona("Copastor", "5500000002", Usuario.Rol.COPASTOR, is_staff=True)
+        # Sin el grupo, el pastor entraría al panel y lo vería vacío.
+        call_command("preparar_grupos", stdout=self.stdout)
+        Group.objects.get(name="Pastores").user_set.add(pastor, copastor)
         daniel = persona("Daniel", "5500000003")
         rosa = persona("Rosa", "5500000004")
         pedro = persona("Pedro", "5500000005")
@@ -150,4 +158,4 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS("Iglesia de prueba lista."))
         self.stdout.write(f"  Código para oyentes: {iglesia.codigo}")
         self.stdout.write(f"  Contraseña de todas las cuentas: {CLAVE}")
-        self.stdout.write("  Pastor: 5500000001 · Daniel (miembro): 5500000003 · Carmen (líder de limpieza): 5500000006")
+        self.stdout.write("  Pastor: 5500000001 · Copastor: 5500000002 · Daniel (miembro): 5500000003 · Carmen (líder de limpieza): 5500000006")
