@@ -59,6 +59,18 @@ puestos, turnos de limpieza y talentos, un ayuno y anuncios. Al final muestra
 el código para oyentes y la contraseña de las cuentas. Solo corre con
 `DEBUG=True`.
 
+Para probar como si fuera una iglesia de verdad:
+
+```bash
+python manage.py cargar_realista              # --reiniciar la borra y la vuelve a crear
+```
+
+Crea otra iglesia, «Iglesia de prueba realista», con veinte personas y siete
+semanas de datos: cultos con puestos en todos sus estados, oración, vigilias,
+un ayuno, una campaña, eventos especiales, avisos de inasistencia, turnos
+hechos y pendientes, cumpleaños y anuncios vigentes y vencidos. Al final
+muestra las cuentas para entrar.
+
 ## Pruebas automáticas
 
 ```bash

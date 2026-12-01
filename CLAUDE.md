@@ -24,13 +24,19 @@ cp .env.example .env                # sin PostgreSQL: comenta DATABASE_URL y se 
 
 python manage.py migrate
 python manage.py test               # pruebas (sobre todo de permisos y privacidad)
-python manage.py cargar_demo        # datos de prueba; solo con DEBUG=True
+python manage.py cargar_demo        # datos de prueba (una semana, como el mockup); solo con DEBUG=True
+python manage.py cargar_realista    # otra iglesia con 7 semanas de datos realistas (--reiniciar la recrea)
 python manage.py runserver          # para un teléfono real: runserver 0.0.0.0:8000
 ```
 
 Cuentas de prueba (contraseña `demo-iglesia-2026`): pastor `5500000001`,
 Daniel (miembro) `5500000003`, Carmen (líder de limpieza) `5500000006`.
 `cargar_demo` muestra al final el código para oyentes.
+En `cargar_realista` los celulares son 55100000xx: Andrés (miembro con más
+cosas) `5510000003`, pastor Roberto `5510000001`.
+
+`TIME_ZONE` en `.env` debe ser la zona de la iglesia (por ejemplo
+`America/Cancun`): con ella se crean las horas de los datos de prueba.
 
 ## Android
 
