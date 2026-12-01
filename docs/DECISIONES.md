@@ -152,5 +152,5 @@ claves, sin tocar las pantallas.
 - Probar el envío con Firebase (D-014)
 - Fase 2: ¿una hermana como segunda moderadora de peticiones? ¿Los oyentes
   podrán enviar peticiones?
-- Compilar la app en Android Studio y probarla en un teléfono (D-019)
+- Probar la app en un emulador o teléfono; ya compila (D-019)
 - Elegir el dominio y el identificador definitivo de la app (D-020)

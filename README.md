@@ -28,6 +28,7 @@ Cada carpeta tiene su propio README con los pasos para ponerla a andar.
 ## Estado
 
 - **Fase 1** (en curso): servidor terminado con pruebas; app de Android con
-  todas las pantallas de miembro. Falta compilarla y probarla en Android Studio.
+  todas las pantallas de miembro. Ya compila y pasan las pruebas de `core`;
+  falta probarla en un emulador o teléfono.
 - **Fase 2** (en mockup): visitas, Activa2, seguimiento, servir, peticiones
   de oración con moderador y retroalimentación anónima.
