@@ -210,7 +210,7 @@ class AgendaPublicaView(APIView):
         )
         anuncios = Anuncio.objects.filter(
             iglesia=iglesia, visible_oyentes=True, para_toda_la_iglesia=True, vence__gte=hoy
-        )
+        ).order_by("vence", "-creado")  # igual que en /api/anuncios/: lo más urgente primero
         return Response(
             {
                 "iglesia": iglesia.nombre,

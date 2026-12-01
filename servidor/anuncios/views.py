@@ -26,7 +26,9 @@ class AnuncioViewSet(DeMiIglesiaMixin, viewsets.ModelViewSet):
     serializer_class = AnuncioSerializer
 
     def get_queryset(self):
-        consulta = super().get_queryset()
+        # Primero los que vencen antes: lo más urgente queda arriba. El panel
+        # conserva su orden (los más nuevos primero) porque no pasa por aquí.
+        consulta = super().get_queryset().order_by("vence", "-creado")
         usuario = self.request.user
         if self.action in {"list", "retrieve"}:
             consulta = consulta.filter(vence__gte=timezone.localdate())

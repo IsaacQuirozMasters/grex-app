@@ -33,6 +33,14 @@ class AnunciosTests(TestCase):
         self.assertEqual(self._titulos(self.d.pastor), {"Semana de damas", "Campaña"})
         self.assertEqual(self._titulos(self.d.externo), set())
 
+    def test_primero_los_que_vencen_antes(self):
+        Anuncio.objects.create(
+            iglesia=self.d.iglesia, titulo="Limpieza del sábado", vence=self.hoy + timedelta(days=2),
+            publicado_por=self.d.pastor,
+        )
+        titulos = [a["titulo"] for a in cliente_de(self.d.daniel).get("/api/anuncios/").json()["results"]]
+        self.assertEqual(titulos[0], "Limpieza del sábado")
+
     def test_los_vencidos_no_aparecen(self):
         self.assertNotIn("Vigilia pasada", self._titulos(self.d.pastor))
 
