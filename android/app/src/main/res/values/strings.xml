@@ -113,7 +113,7 @@
 
     <!-- Avisar que no asistiré -->
     <string name="avisar_titulo">Avisar que no asistiré</string>
-    <string name="avisar_privado">Solo lo verá tu líder. Dar el motivo es opcional.</string>
+    <string name="avisar_privado">Solo lo verán tu líder y los pastores. Dar el motivo es opcional.</string>
     <string name="avisar_motivo">Motivo (opcional)</string>
     <string name="motivo_trabajo">Trabajo</string>
     <string name="motivo_salud">Salud</string>
@@ -135,7 +135,7 @@
     <string name="tareas_titulo_talento">Te toca el talento</string>
     <string name="tareas_ya_la_hice">Ya la hice</string>
     <string name="tareas_ya_lo_entregue">Ya lo entregué</string>
-    <string name="tareas_privado">Solo tú y tu líder ven si ya está hecho.</string>
+    <string name="tareas_privado">Solo tú, tu líder y los pastores ven si ya está hecho.</string>
     <string name="tareas_que_cocinaras">¿Qué vas a cocinar?</string>
     <string name="tareas_ejemplo_platillo">Ej. tamales y atole</string>
     <string name="tareas_guardar">Guardar</string>
