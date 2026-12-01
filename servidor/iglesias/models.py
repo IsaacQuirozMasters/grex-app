@@ -24,7 +24,7 @@ class Iglesia(models.Model):
             "una cuenta. Si se comparte de más, cámbialo por uno nuevo."
         ),
     )
-    zona_horaria = models.CharField("zona horaria", max_length=64, default="America/Mexico_City")
+    zona_horaria = models.CharField("zona horaria", max_length=64, default="America/Cancun")
     creada = models.DateTimeField("creada", auto_now_add=True)
 
     class Meta:

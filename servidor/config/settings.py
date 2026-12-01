@@ -129,7 +129,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # --- Idioma y hora ---------------------------------------------------------
 
 LANGUAGE_CODE = "es-mx"
-TIME_ZONE = os.environ.get("TIME_ZONE", "America/Mexico_City")
+TIME_ZONE = os.environ.get("TIME_ZONE", "America/Cancun")
 USE_I18N = True
 USE_TZ = True
 

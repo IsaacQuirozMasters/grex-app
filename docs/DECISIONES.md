@@ -142,6 +142,17 @@ Ningún texto va escrito dentro del código. El español es el idioma base; para
 ofrecer la app en inglés se agrega `res/values-en/strings.xml` con las mismas
 claves, sin tocar las pantallas.
 
+## D-022 · Zona horaria de Cancún por defecto (01/12/2026)
+
+La iglesia está en Cancún (UTC−5, sin horario de verano). El servidor tenía
+la de Ciudad de México (UTC−6) y los cultos de prueba salían una hora
+adelantados en los teléfonos de Cancún. Ahora `TIME_ZONE`, `.env.example` y
+la zona por defecto de cada iglesia son `America/Cancun`.
+
+La app muestra las horas en la zona del teléfono. Quien viaje verá el culto
+en la hora de donde esté. Si un día se quiere mostrar siempre la hora de la
+iglesia, el campo `Iglesia.zona_horaria` ya existe, pero hoy no se usa.
+
 ---
 
 ## Pendientes
