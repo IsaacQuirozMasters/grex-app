@@ -30,6 +30,7 @@ import androidx.lifecycle.viewModelScope
 import app.grex.Contenedor
 import app.grex.R
 import app.grex.core.api.GrexApi
+import app.grex.core.modelo.Ayuno
 import app.grex.core.modelo.EstadoPuesto
 import app.grex.core.modelo.Evento
 import app.grex.core.modelo.Puesto
@@ -156,6 +157,10 @@ private fun ContenidoCulto(
         if (miPuesto != null) {
             item(key = "mi-puesto") { TarjetaDeMiPuesto(miPuesto, alConfirmar, alPedirCambio) }
         }
+        val ayuno = evento.ayuno
+        if (ayuno != null) {
+            item(key = "ayuno") { TarjetaDeAyuno(ayuno) }
+        }
         if (evento.puestos.isNotEmpty()) {
             item {
                 Text(
@@ -216,6 +221,31 @@ private fun TarjetaDeMiPuesto(puesto: Puesto, alConfirmar: (Puesto) -> Unit, alP
                     ) { Text(stringResource(R.string.inicio_pedir_cambio)) }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Cuántos turnos del ayuno están cubiertos y cuáles son los míos.
+ * Sin nombres de los demás: se ayuna en secreto (Mateo 6:16-18, D-008). El
+ * servidor solo manda los nombres al líder que organiza y a los pastores.
+ */
+@Composable
+private fun TarjetaDeAyuno(ayuno: Ayuno) {
+    Tarjeta {
+        Sobretitulo(stringResource(R.string.culto_ayuno))
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.calendario_ayuno, ayuno.cubiertos, ayuno.total),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        ayuno.misTurnos.forEach { turno ->
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.culto_ayuno_tu_turno, Fechas.horario(turno.inicio, turno.fin)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = ColoresGrex.AzulOscuro,
+            )
         }
     }
 }

@@ -109,6 +109,8 @@
     <string name="culto_orden">Orden del culto</string>
     <string name="culto_sin_asignar">Sin asignar</string>
     <string name="culto_tu">Tú</string>
+    <string name="culto_ayuno">Turnos de ayuno</string>
+    <string name="culto_ayuno_tu_turno">Tu turno: %1$s</string>
     <string name="culto_no_podre">¿No podrás asistir? Avísale a tu líder</string>
 
     <!-- Avisar que no asistiré -->
