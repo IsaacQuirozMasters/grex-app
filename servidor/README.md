@@ -210,6 +210,21 @@ Esa misma dirección es la que pide Google Play. Mientras falten
 en rojo. Si cambias el texto, sube la versión en `AVISO_PRIVACIDAD` de
 `config/settings.py` y el resumen en `strings.xml` de la app.
 
+### Cuando alguien pide borrar sus datos (D-026)
+
+La ley da 20 días para responder y 15 más para cumplir. Después de comprobar
+que la solicitud es de la persona (por ejemplo, que el correo llegue con su
+identificación):
+
+```bash
+railway run python manage.py borrar_cuenta 9981234567
+```
+
+Pide escribir el celular otra vez para confirmar. Borra la cuenta, sus avisos
+de inasistencia y sus copias en la bitácora, y deja libres sus puestos y
+turnos para reasignarlos. Al terminar, contesta a la persona que su solicitud
+quedó atendida.
+
 ### Respaldos diarios (D-025)
 
 Cada noche, el servicio de `respaldos/` saca una copia de la base, comprueba

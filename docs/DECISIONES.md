@@ -203,14 +203,31 @@ R2 es gratis hasta 10 GB y deja la copia fuera de Railway. Se cifra con una
 llave pública, y la privada solo la tiene Isaac fuera de Railway: si alguien
 entra a R2 o a Railway, no puede leer las copias. R2 las borra a los 30 días.
 
+## D-026 · Borrar una cuenta borra también su rastro en la bitácora (02/12/2026)
+
+Cuando alguien pide borrar sus datos o retira su consentimiento (D-024), se
+corre `python manage.py borrar_cuenta <celular>`. La bitácora (D-013) guarda
+copias de los datos de cada cambio, así que borrar solo la cuenta no basta:
+
+- Se borran la cuenta, sus ministerios, sus avisos de inasistencia y las
+  copias de sus datos en la bitácora (incluidas las que crea el propio
+  borrado).
+- Lo que es de la iglesia se queda, pero sin la persona: puestos, turnos y
+  turnos de ayuno quedan libres para reasignar. Los anuncios y eventos que
+  publicó siguen, sin su nombre. En la bitácora de esas cosas se quita su id.
+- Se borra lo que escribió en sus turnos («qué voy a cocinar»).
+- No se borran superusuarios con este comando.
+
+Se eligió quitar a la persona de la bitácora y no borrar la bitácora de lo
+que tocó: la iglesia conserva la historia de sus cultos y turnos, y ya no se
+puede saber que esa persona estuvo ahí.
+
 ---
 
 ## Pendientes
 
 - ¿Hay hermanos con iPhone? (D-003)
 - Revisar el aviso de privacidad con alguien que sepa del tema (D-024)
-- Un comando para borrar una cuenta con su bitácora, para atender solicitudes
-  de cancelación en el plazo de la ley (D-024)
 - Respaldar también los flyers (D-025)
 - Probar el envío con Firebase (D-014)
 - Fase 2: ¿una hermana como segunda moderadora de peticiones? ¿Los oyentes
