@@ -2,7 +2,6 @@ from datetime import timedelta
 
 from django.db import transaction
 from django.utils import timezone
-from django.utils.dateparse import parse_date
 from rest_framework import serializers, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -11,7 +10,7 @@ from rest_framework.response import Response
 from ministerios.models import Ministerio
 from notificaciones.servicio import enviar
 from nucleo.permisos import es_pastoral, ministerios_que_lidera
-from nucleo.vistas import DeMiIglesiaMixin, rango_de_fechas
+from nucleo.vistas import DeMiIglesiaMixin, leer_fecha, leer_id, rango_de_fechas
 
 from .models import TurnoTarea
 from .serializers import TurnoTareaSerializer
@@ -116,11 +115,14 @@ class TurnoTareaViewSet(DeMiIglesiaMixin, viewsets.ModelViewSet):
         Es lo que hace la casilla «Repetir este rol cada semana». No pisa los
         días que ya tienen turno en la semana siguiente.
         """
-        ministerio = Ministerio.objects.filter(pk=request.data.get("ministerio"), iglesia=request.user.iglesia).first()
+        ministerio = Ministerio.objects.filter(
+            pk=leer_id(request.data.get("ministerio"), "ministerio"), iglesia=request.user.iglesia
+        ).first()
         if ministerio is None:
             raise ValidationError({"ministerio": "No encontramos ese ministerio en tu iglesia."})
         self._exigir_administrar(ministerio.id)
-        dia = parse_date(str(request.data.get("semana", ""))) or timezone.localdate()
+        semana = request.data.get("semana")
+        dia = leer_fecha(str(semana)) if semana else timezone.localdate()
         lunes = dia - timedelta(days=dia.weekday())
         domingo = lunes + timedelta(days=6)
 

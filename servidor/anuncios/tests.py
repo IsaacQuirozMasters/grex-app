@@ -73,3 +73,35 @@ class AnunciosTests(TestCase):
     def test_solo_el_autor_o_los_pastores_lo_cambian(self):
         respuesta = cliente_de(self.d.rosa).patch(f"/api/anuncios/{self.para_damas.id}/", {"titulo": "Otro"}, format="json")
         self.assertEqual(respuesta.status_code, 403)
+
+    def test_la_lider_no_cambia_su_anuncio_a_otro_destino(self):
+        # Al editar se aplica la misma regla que al publicar (D-016): si no, un
+        # líder publicaría para su ministerio y luego lo pasaría a toda la iglesia.
+        creado = self._publicar(self.d.carmen, para_toda_la_iglesia=False, ministerios=[self.d.limpieza.id]).json()
+        url = f"/api/anuncios/{creado['id']}/"
+        carmen = cliente_de(self.d.carmen)
+        self.assertEqual(carmen.patch(url, {"para_toda_la_iglesia": True}, format="json").status_code, 403)
+        self.assertEqual(carmen.patch(url, {"ministerios": [self.d.damas.id]}, format="json").status_code, 403)
+        self.assertEqual(carmen.patch(url, {"titulo": "Limpieza del sábado"}, format="json").status_code, 200)
+        anuncio = Anuncio.objects.get(pk=creado["id"])
+        self.assertFalse(anuncio.para_toda_la_iglesia)
+        self.assertEqual(list(anuncio.ministerios.all()), [self.d.limpieza])
+
+    def test_con_flyer_sigue_siendo_para_toda_la_iglesia(self):
+        # Con multipart una casilla que no llega se lee como «false»; el anuncio
+        # debe quedar para toda la iglesia, igual que cuando llega en JSON.
+        from io import BytesIO
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        imagen = BytesIO()
+        Image.new("RGB", (4, 4), "red").save(imagen, "PNG")
+        flyer = SimpleUploadedFile("flyer.png", imagen.getvalue(), content_type="image/png")
+        respuesta = cliente_de(self.d.pastor).post(
+            "/api/anuncios/",
+            {"titulo": "Campaña", "vence": str(self.hoy + timedelta(days=3)), "visible_oyentes": "true", "flyer": flyer},
+            format="multipart",
+        )
+        self.assertEqual(respuesta.status_code, 201, respuesta.content)
+        self.assertTrue(respuesta.json()["para_toda_la_iglesia"])

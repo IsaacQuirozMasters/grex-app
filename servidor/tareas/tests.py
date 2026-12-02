@@ -86,3 +86,10 @@ class TurnosTests(TestCase):
 
         # Una segunda vez no duplica nada.
         self.assertEqual(cliente_de(self.d.carmen).post(url, datos, format="json").json()["copiados"], 0)
+
+    def test_copiar_semana_con_datos_invalidos_da_400(self):
+        url = "/api/tareas/copiar-semana/"
+        carmen = cliente_de(self.d.carmen)
+        self.assertEqual(carmen.post(url, {"ministerio": "abc"}, format="json").status_code, 400)
+        datos = {"ministerio": self.d.limpieza.id, "semana": "2026-02-30"}
+        self.assertEqual(carmen.post(url, datos, format="json").status_code, 400)

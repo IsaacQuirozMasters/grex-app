@@ -40,19 +40,29 @@ class AnuncioViewSet(DeMiIglesiaMixin, viewsets.ModelViewSet):
             | Q(publicado_por=usuario)
         ).distinct()
 
+    def _exigir_destino_permitido(self, para_toda_la_iglesia, ministerios):
+        """Un líder publica solo para sus ministerios (D-016); los pastores, para quien sea.
+
+        Se revisa al crear y también al editar: si no, un líder podría crear
+        un anuncio para su ministerio y luego cambiarlo a toda la iglesia.
+        """
+        usuario = self.request.user
+        if es_pastoral(usuario):
+            return
+        lidera = ministerios_que_lidera(usuario)
+        if not lidera:
+            raise PermissionDenied("Solo los pastores y los líderes pueden publicar anuncios.")
+        destino = {m.id for m in ministerios}
+        if para_toda_la_iglesia or not destino or not destino <= lidera:
+            raise PermissionDenied(
+                "Como líder puedes publicar solo para tus ministerios. "
+                "Los anuncios para toda la iglesia los publican los pastores."
+            )
+
     def perform_create(self, serializer):
         usuario = self.request.user
         datos = serializer.validated_data
-        if not es_pastoral(usuario):
-            lidera = ministerios_que_lidera(usuario)
-            if not lidera:
-                raise PermissionDenied("Solo los pastores y los líderes pueden publicar anuncios.")
-            destino = {m.id for m in datos.get("ministerios", [])}
-            if datos.get("para_toda_la_iglesia", True) or not destino or not destino <= lidera:
-                raise PermissionDenied(
-                    "Como líder puedes publicar solo para tus ministerios. "
-                    "Los anuncios para toda la iglesia los publican los pastores."
-                )
+        self._exigir_destino_permitido(datos.get("para_toda_la_iglesia", True), datos.get("ministerios", []))
         anuncio = serializer.save(iglesia=usuario.iglesia, publicado_por=usuario)
         self._avisar(anuncio)
 
@@ -62,7 +72,14 @@ class AnuncioViewSet(DeMiIglesiaMixin, viewsets.ModelViewSet):
             raise PermissionDenied("Solo quien lo publicó o los pastores pueden cambiarlo.")
 
     def perform_update(self, serializer):
-        self._revisar_autor(serializer.instance)
+        anuncio = serializer.instance
+        self._revisar_autor(anuncio)
+        # Se revisa cómo quedará el anuncio: lo que cambia más lo que ya tenía.
+        datos = serializer.validated_data
+        self._exigir_destino_permitido(
+            datos.get("para_toda_la_iglesia", anuncio.para_toda_la_iglesia),
+            datos.get("ministerios", anuncio.ministerios.all()),
+        )
         serializer.save()
 
     def perform_destroy(self, instance):

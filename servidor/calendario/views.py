@@ -19,7 +19,7 @@ from iglesias.models import Iglesia
 from ministerios.models import Membresia
 from notificaciones.servicio import enviar
 from nucleo.permisos import es_pastoral, ministerios_que_lidera
-from nucleo.vistas import DeMiIglesiaMixin, rango_de_fechas
+from nucleo.vistas import DeMiIglesiaMixin, leer_id, rango_de_fechas
 
 from .models import AvisoInasistencia, Evento, Puesto
 from .serializers import AvisoSerializer, EventoPublicoSerializer, EventoSerializer, PuestoSerializer
@@ -103,7 +103,9 @@ class PuestoViewSet(DeMiIglesiaMixin, viewsets.GenericViewSet):
         persona_id = request.data.get("persona")
         nueva = None
         if persona_id not in (None, ""):
-            nueva = Usuario.objects.filter(pk=persona_id, iglesia=usuario.iglesia, aprobado=True).first()
+            nueva = Usuario.objects.filter(
+                pk=leer_id(persona_id, "persona"), iglesia=usuario.iglesia, aprobado=True
+            ).first()
             if nueva is None:
                 raise ValidationError({"persona": "No encontramos a esa persona en tu iglesia."})
         puesto.asignado = nueva

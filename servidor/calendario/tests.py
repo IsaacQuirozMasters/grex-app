@@ -89,6 +89,18 @@ class CalendarioTests(TestCase):
         )
         self.assertEqual(respuesta.status_code, 400)
 
+    def test_reasignar_con_persona_que_no_es_numero_da_400(self):
+        respuesta = cliente_de(self.d.pastor).post(
+            f"/api/puestos/{self.lectura.id}/reasignar/", {"persona": "abc"}, format="json"
+        )
+        self.assertEqual(respuesta.status_code, 400)
+
+    def test_fechas_invalidas_en_el_calendario_dan_400(self):
+        cliente = cliente_de(self.d.daniel)
+        for consulta in ["desde=ayer", "desde=2026-02-30", "hasta=xx", "desde=2026-12-10&hasta=2026-12-01"]:
+            with self.subTest(consulta=consulta):
+                self.assertEqual(cliente.get(f"/api/eventos/?{consulta}").status_code, 400)
+
     # --- Avisos de inasistencia ------------------------------------------
 
     def _avisar(self, quien, **datos):

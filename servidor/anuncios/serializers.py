@@ -10,6 +10,10 @@ from .models import Anuncio
 class AnuncioSerializer(serializers.ModelSerializer):
     ministerios = serializers.PrimaryKeyRelatedField(many=True, queryset=Ministerio.objects.none(), required=False)
     publicado_por = PersonaBreveSerializer(read_only=True)
+    # Con multipart (cuando se sube un flyer) DRF toma una casilla que no llega
+    # como «false», igual que un formulario HTML. Con el valor por defecto
+    # explícito, el anuncio es para toda la iglesia igual que con JSON.
+    para_toda_la_iglesia = serializers.BooleanField(default=True)
 
     class Meta:
         model = Anuncio
