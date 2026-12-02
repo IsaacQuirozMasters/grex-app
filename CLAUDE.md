@@ -119,7 +119,7 @@ Al corregir errores de compilación:
 
 - Las decisiones importantes se anotan en `docs/DECISIONES.md` con fecha y
   motivo. Si una cambia, no se borra: se marca como reemplazada. La siguiente
-  es **D-023**.
+  es **D-026**.
 
 ## Git
 

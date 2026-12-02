@@ -5,9 +5,11 @@
 """
 
 from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.http import HttpResponse
+from django.shortcuts import render
+from django.urls import include, path, re_path
+from django.views.static import serve
 from rest_framework.routers import DefaultRouter
 
 from anuncios.views import AnuncioViewSet
@@ -21,6 +23,18 @@ admin.site.site_header = "Grex · Panel de la iglesia"
 admin.site.site_title = "Grex"
 admin.site.index_title = "Panel"
 
+
+
+def salud(request):
+    """Responde «ok» para que el hosting sepa que el servidor ya arrancó."""
+    return HttpResponse("ok", content_type="text/plain")
+
+
+def aviso_de_privacidad(request):
+    """El aviso integral, público: la app lo enlaza al registrarse y Google Play pide su dirección."""
+    return render(request, "nucleo/privacidad.html", {"aviso": settings.AVISO_PRIVACIDAD})
+
+
 router = DefaultRouter()
 router.register("ministerios", MinisterioViewSet, basename="ministerio")
 router.register("eventos", EventoViewSet, basename="evento")
@@ -31,6 +45,8 @@ router.register("anuncios", AnuncioViewSet, basename="anuncio")
 router.register("miembros", MiembrosViewSet, basename="miembro")
 
 urlpatterns = [
+    path("salud/", salud, name="salud"),
+    path("privacidad/", aviso_de_privacidad, name="privacidad"),
     path("admin/", admin.site.urls),
     path("api/auth/token/", IniciarSesionView.as_view(), name="iniciar-sesion"),
     path("api/registro/", RegistroView.as_view(), name="registro"),
@@ -41,5 +57,10 @@ urlpatterns = [
     path("api/", include(router.urls)),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Los flyers los sirve Django también en el servidor. Django no lo recomienda
+# para mucho tráfico, pero para una iglesia alcanza y evita pagar otro servicio.
+# Si un día crece, se pasan a un almacenamiento tipo S3 (django-storages) y esta
+# ruta se quita. Los flyers ya son públicos: salen en la agenda de oyentes.
+urlpatterns += [
+    re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
+]

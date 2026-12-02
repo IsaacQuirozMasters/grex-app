@@ -153,13 +153,65 @@ La app muestra las horas en la zona del teléfono. Quien viaje verá el culto
 en la hora de donde esté. Si un día se quiere mostrar siempre la hora de la
 iglesia, el campo `Iglesia.zona_horaria` ya existe, pero hoy no se usa.
 
+## D-023 · Primera versión en Railway, empaquetada con Docker (02/12/2026)
+
+Con la Fase 1 aprobada hay que publicar el servidor, con poco presupuesto.
+Railway (plan Hobby, unos 5 USD al mes con ese mismo monto de uso incluido)
+tiene en un solo lugar el servidor, PostgreSQL administrado (D-002), un volumen
+para los flyers, HTTPS y dominio propio. Se descartaron los planes gratis de
+Render (el servidor se duerme y la base gratis caduca) y, por ahora, un VPS
+propio: es igual de barato, pero hay que cuidar respaldos, actualizaciones y
+seguridad a mano.
+
+Para no quedar atados a Railway, el servidor se empaqueta con un `Dockerfile`:
+la misma imagen corre en Render, Fly.io o un VPS. Los flyers se guardan en el
+volumen y los sirve Django; si el tráfico crece, se pasan a un almacenamiento
+tipo S3 (django-storages). Los precios se revisan cada vez que se escale.
+
+## D-024 · Aviso de privacidad: Isaac es el responsable (02/12/2026)
+
+La LFPDPPP vigente (DOF 20-03-2025, última reforma 14-11-2025) pide para los
+datos sensibles consentimiento «expreso y por escrito» con firma o un
+mecanismo de autenticación (art. 8). Pide también un aviso con lo del art. 15
+y, si los datos se piden por medios electrónicos, un aviso simplificado en ese
+momento con un enlace al integral (art. 16).
+
+- El responsable es Isaac, como persona física, mientras haya una sola
+  iglesia. Si Grex sirve a varias iglesias (D-004), habrá que revisar si cada
+  iglesia pasa a ser responsable de sus datos e Isaac su encargado.
+- El aviso integral se publica en `/privacidad/`. El repositorio es público,
+  así que el domicilio y el correo no se guardan en él: en el servidor se
+  configuran por entorno (`PRIVACIDAD_DOMICILIO`, `PRIVACIDAD_CORREO`) y en
+  la app salen de `aviso.domicilio` en `local.properties`. La versión
+  release no compila si falta.
+- La pantalla de registro muestra el aviso simplificado, el enlace al
+  integral y la casilla de consentimiento. La cuenta se crea con celular y
+  contraseña (el mecanismo de autenticación) y guarda la fecha y la versión
+  del aviso que se aceptó.
+- Railway, Firebase y Cloudflare son «personas encargadas», no
+  transferencias (art. 35). Aun así el aviso los nombra, por transparencia.
+
+Pendiente: que lo revise alguien que sepa de protección de datos.
+
+## D-025 · Respaldo diario cifrado en Cloudflare R2 (02/12/2026)
+
+Según el soporte de Railway, el plan Hobby no incluye respaldos automáticos
+de la base. Cambiar a Pro cuesta unos 20 USD al mes y deja las copias con el
+mismo proveedor. Por eso se eligió un trabajo programado en Railway
+(`servidor/respaldos/`) que corre `pg_dump`, cifra con `age` y sube a R2.
+R2 es gratis hasta 10 GB y deja la copia fuera de Railway. Se cifra con una
+llave pública, y la privada solo la tiene Isaac fuera de Railway: si alguien
+entra a R2 o a Railway, no puede leer las copias. R2 las borra a los 30 días.
+
 ---
 
 ## Pendientes
 
 - ¿Hay hermanos con iPhone? (D-003)
-- Aviso de privacidad (D-012)
-- Dónde alojar el servidor
+- Revisar el aviso de privacidad con alguien que sepa del tema (D-024)
+- Un comando para borrar una cuenta con su bitácora, para atender solicitudes
+  de cancelación en el plazo de la ley (D-024)
+- Respaldar también los flyers (D-025)
 - Probar el envío con Firebase (D-014)
 - Fase 2: ¿una hermana como segunda moderadora de peticiones? ¿Los oyentes
   podrán enviar peticiones?

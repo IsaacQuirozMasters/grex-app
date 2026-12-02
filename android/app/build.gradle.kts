@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -5,6 +6,14 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
+
+// El domicilio del responsable del aviso de privacidad (D-024) se lee de
+// local.properties (aviso.domicilio=...) y no de strings.xml, porque el
+// repositorio es público. Se lee como UTF-8 para no romper los acentos.
+val propiedadesLocales = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.reader(Charsets.UTF_8)?.use { load(it) }
+}
+val domicilioAviso: String? = propiedadesLocales.getProperty("aviso.domicilio")?.trim()?.takeIf { it.isNotEmpty() }
 
 android {
     // Provisional: debe coincidir con el dominio que se registre (decisión D-020).
@@ -17,6 +26,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        resValue("string", "aviso_domicilio", domicilioAviso ?: "[DOMICILIO]")
     }
 
     buildTypes {
@@ -68,4 +78,13 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+// Una versión para Google Play no puede salir con el aviso incompleto.
+tasks.matching { it.name.startsWith("assembleRelease") || it.name.startsWith("bundleRelease") }.configureEach {
+    doFirst {
+        check(domicilioAviso != null) {
+            "Falta aviso.domicilio en local.properties: el aviso de privacidad lo necesita (D-024)."
+        }
+    }
 }

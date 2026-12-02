@@ -34,7 +34,13 @@
     <string name="registro_nombre">Nombre</string>
     <string name="registro_apellidos">Apellidos (opcional)</string>
     <string name="registro_contrasena_ayuda">Mínimo 8 caracteres</string>
-    <string name="registro_aviso">Acepto el aviso de privacidad. Mis datos de fe y de salud se tratan como datos sensibles.</string>
+    <!-- Aviso simplificado (LFPDPPP art. 16, fracc. I a IV del art. 15). Si cambia, cambia también
+         el aviso integral del servidor (nucleo/templates/nucleo/privacidad.html) y su versión. -->
+    <string name="registro_aviso_resumen">Aviso de privacidad. Responsable: Isaac Quiroz Madrigal, %1$s. Guardamos tu nombre, tu celular y, si quieres, tu cumpleaños. También datos sensibles: tu iglesia, tus ministerios, puestos y ayunos (creencias religiosas) y, si lo escribes, el motivo de salud de una inasistencia. Los usamos solo para organizar la iglesia: tu cuenta, tus puestos y turnos, tus avisos y los anuncios. No los vendemos ni los usamos para publicidad. Puedes ocultar tu cumpleaños, no decir el motivo de una inasistencia y apagar las notificaciones.</string>
+    <!-- aviso_domicilio no está aquí: lo genera app/build.gradle.kts desde local.properties,
+         para que el domicilio no quede en el repositorio, que es público. -->
+    <string name="registro_aviso_leer">Leer el aviso de privacidad completo</string>
+    <string name="registro_aviso">Acepto el aviso de privacidad y doy mi consentimiento expreso para que se traten mis datos sensibles de fe y de salud.</string>
     <string name="registro_enviar">Enviar solicitud</string>
     <string name="registro_listo">¡Listo!</string>
     <string name="registro_volver">Volver al inicio</string>

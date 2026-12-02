@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
 from django.utils import timezone
@@ -98,6 +99,7 @@ class RegistroSerializer(serializers.Serializer):
             iglesia=datos["codigo_iglesia"],
             aprobado=False,
             consentimiento_privacidad=timezone.now(),
+            version_aviso_privacidad=settings.AVISO_PRIVACIDAD["version"],
         )
 
 

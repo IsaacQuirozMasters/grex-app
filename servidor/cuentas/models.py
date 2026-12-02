@@ -65,6 +65,12 @@ class Usuario(AbstractUser):
         blank=True,
         help_text="Los datos de fe y de salud son sensibles: se guarda cuándo dio su consentimiento.",
     )
+    version_aviso_privacidad = models.CharField(
+        "versión del aviso aceptado",
+        max_length=20,
+        blank=True,
+        help_text="Qué versión del aviso de privacidad aceptó, como constancia del consentimiento.",
+    )
     fecha_nacimiento = models.DateField("fecha de nacimiento", null=True, blank=True)
     mostrar_cumpleanos = models.BooleanField(
         "mostrar cumpleaños en el calendario",

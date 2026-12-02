@@ -4,5 +4,9 @@ dj-database-url>=3.0,<4
 psycopg[binary]>=3.2,<4
 django-simple-history>=3.10,<4
 Pillow>=11
+# Para el servidor de verdad: gunicorn atiende las peticiones y whitenoise
+# sirve los archivos del panel.
+gunicorn>=23,<24
+whitenoise>=6.8,<7
 # Para enviar notificaciones de verdad (NOTIFICACIONES_BACKEND=fcm):
 # firebase-admin>=6.5

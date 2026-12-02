@@ -1,4 +1,5 @@
-from django.test import TestCase
+from django.conf import settings
+from django.test import TestCase, override_settings
 
 from nucleo.pruebas import CLAVE, cliente_de, preparar
 
@@ -31,6 +32,8 @@ class RegistroYAccesoTests(TestCase):
         nueva = Usuario.objects.get(telefono="9981234567")
         self.assertFalse(nueva.aprobado)
         self.assertIsNotNone(nueva.consentimiento_privacidad)
+        # Constancia de qué texto aceptó (D-024).
+        self.assertEqual(nueva.version_aviso_privacidad, settings.AVISO_PRIVACIDAD["version"])
         self.assertEqual(nueva.iglesia, self.d.iglesia)
 
     def test_registro_con_codigo_invalido(self):
@@ -84,3 +87,19 @@ class RegistroYAccesoTests(TestCase):
     def test_el_historial_no_guarda_contrasenas(self):
         campos = {campo.name for campo in Usuario.historial.model._meta.get_fields()}
         self.assertNotIn("password", campos)
+
+
+class AvisoDePrivacidadTests(TestCase):
+    def test_el_aviso_es_publico_y_dice_su_version(self):
+        respuesta = self.client.get("/privacidad/")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, settings.AVISO_PRIVACIDAD["version"])
+        self.assertContains(respuesta, "Sensibles")
+
+    @override_settings(AVISO_PRIVACIDAD={"version": "x", "responsable": "R", "domicilio": "", "correo": ""})
+    def test_sin_domicilio_ni_correo_se_nota_que_falta(self):
+        # Que no se publique por descuido un aviso incompleto sin que se vea.
+        respuesta = self.client.get("/privacidad/")
+        self.assertContains(respuesta, "[PENDIENTE: domicilio]")
+        self.assertContains(respuesta, "[PENDIENTE: correo]")
+

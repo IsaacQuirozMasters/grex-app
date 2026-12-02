@@ -72,6 +72,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Sirve los archivos del panel (CSS y JS del admin) sin necesidad de nginx.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -139,7 +141,17 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
-MEDIA_ROOT = BASE_DIR / "media"  # aquí se guardan los flyers de los anuncios
+# Aquí se guardan los flyers de los anuncios. En el servidor debe apuntar a un
+# disco persistente (en Railway, el volumen montado en /datos/media): el disco
+# del contenedor se borra en cada despliegue y con él se perderían los flyers.
+MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
+
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    # Comprimidos, pero sin manifiesto: con manifiesto las pruebas fallarían
+    # al no haber corrido collectstatic.
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
 
 
 # --- API -------------------------------------------------------------------
@@ -158,6 +170,35 @@ REST_FRAMEWORK = {
     # Límite para las rutas sin sesión (registro, inicio de sesión, agenda de
     # oyentes), para que nadie pueda probar códigos o contraseñas sin parar.
     "DEFAULT_THROTTLE_RATES": {"anon": os.environ.get("LIMITE_ANONIMOS", "30/min")},
+    # Cuántos proxies hay delante del servidor (en Railway, 1). Con esto DRF
+    # toma la IP que agregó el proxy y no la que diga el cliente: sin ello,
+    # cualquiera puede inventar un X-Forwarded-For distinto en cada intento y
+    # saltarse el límite. En tu computadora no hay proxy: se deja vacío.
+    "NUM_PROXIES": int(os.environ["NUM_PROXIES"]) if os.environ.get("NUM_PROXIES") else None,
+}
+
+# El límite de intentos cuenta en la caché. La caché por defecto vive en la
+# memoria de cada proceso, y gunicorn corre varios: cada uno contaría por su
+# lado y el límite no frenaría a nadie. En la base la comparten todos los
+# procesos sin pagar otro servicio. La tabla la crea `createcachetable`
+# (arrancar.sh). En tu computadora (DEBUG=True) hay un solo proceso y basta la
+# memoria, así no hace falta crear la tabla.
+if DEBUG:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "cache_grex"}}
+
+
+# --- Aviso de privacidad ---------------------------------------------------
+# Lo exige la LFPDPPP (art. 15): quién es el responsable y cómo contactarlo.
+# Se configura por entorno para no tener el domicilio en el repositorio.
+# Si cambias el texto del aviso, cambia también la versión: cada cuenta guarda
+# la versión que aceptó, como constancia del consentimiento (D-012, D-024).
+AVISO_PRIVACIDAD = {
+    "version": "2026-12-02",
+    "responsable": os.environ.get("PRIVACIDAD_RESPONSABLE", "Isaac Quiroz Madrigal"),
+    "domicilio": os.environ.get("PRIVACIDAD_DOMICILIO", ""),
+    "correo": os.environ.get("PRIVACIDAD_CORREO", ""),
 }
 
 
@@ -175,13 +216,30 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "handlers": {"consola": {"class": "logging.StreamHandler"}},
-    "loggers": {"notificaciones": {"handlers": ["consola"], "level": "INFO"}},
+    # Los errores 500 (django.request) llegan aquí. Sin esto, con DEBUG=False
+    # Django no escribe el error en ningún lado y no hay cómo saber qué falló.
+    "root": {"handlers": ["consola"], "level": "WARNING"},
+    "loggers": {"notificaciones": {"handlers": ["consola"], "level": "INFO", "propagate": False}},
 }
 
 
 # --- Producción ------------------------------------------------------------
 
+# El panel se usa por HTTPS: Django pide saber desde qué dominio llega cada
+# formulario. Ejemplo: CSRF_TRUSTED_ORIGINS=https://api.tudominio.com
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
+
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # El hosting termina el HTTPS y nos pasa la petición por HTTP con este
+    # encabezado; sin él Django creería que todo llega sin cifrar.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    # Mandar a HTTPS lo que llegue por HTTP. Se activa con una variable (el
+    # Dockerfile la prende) para que las pruebas, que van por HTTP, no fallen.
+    SECURE_SSL_REDIRECT = _bool("FORZAR_HTTPS", False)
+    # El hosting revisa /salud/ por HTTP interno; no hay que redirigirlo.
+    SECURE_REDIRECT_EXEMPT = [r"^salud/$"]
+    # HSTS: el navegador recuerda usar solo HTTPS. Empieza en una hora; cuando
+    # el dominio lleve un tiempo estable se puede subir (por ejemplo a 31536000).
+    SECURE_HSTS_SECONDS = int(os.environ.get("HSTS_SEGUNDOS", "3600"))

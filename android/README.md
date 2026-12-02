@@ -45,6 +45,19 @@ un teléfono conectado a la misma red Wi-Fi:
 3. En `servidor/.env`, agrega esa IP a `ALLOWED_HOSTS`.
 4. Arranca el servidor escuchando en la red: `python manage.py runserver 0.0.0.0:8000`.
 
+### Domicilio del aviso de privacidad
+
+La pantalla de registro muestra el domicilio del responsable (D-024). Como el
+repositorio es público, no está en `strings.xml`: agrégalo a
+`local.properties`:
+
+```properties
+aviso.domicilio=Calle, número, colonia, ciudad, estado
+```
+
+Sin esa línea, la versión de prueba muestra «[DOMICILIO]» y la versión final
+(`release`) no compila.
+
 La versión de prueba (`debug`) permite `http://`. La versión final (`release`)
 solo acepta `https://` (ver `res/xml/network_security_config.xml`).
 

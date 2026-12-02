@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
@@ -40,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import app.grex.BuildConfig
 import app.grex.Contenedor
 import app.grex.R
 import app.grex.core.api.GrexApi
@@ -181,6 +184,17 @@ fun RegistroPantalla(contenedor: Contenedor, alVolver: () -> Unit) {
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
                     modifier = Modifier.fillMaxWidth(),
                 )
+                // Aviso simplificado y enlace al integral, antes de pedir el
+                // consentimiento: sin conocer el aviso, la casilla no vale (D-024).
+                val abrirEnlace = LocalUriHandler.current
+                Text(
+                    stringResource(R.string.registro_aviso_resumen, stringResource(R.string.aviso_domicilio)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ColoresGrex.Gris,
+                )
+                TextButton(onClick = { abrirEnlace.openUri(BuildConfig.API_URL + "privacidad/") }) {
+                    Text(stringResource(R.string.registro_aviso_leer))
+                }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier

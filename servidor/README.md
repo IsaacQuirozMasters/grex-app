@@ -144,9 +144,114 @@ python manage.py enviar_recordatorios
 Avisa a quien le toca limpieza o talento ese día y a quien tiene un puesto
 sin confirmar en un culto dentro de dos días.
 
+## Publicar el servidor (Railway)
+
+El servidor se publica con el `Dockerfile` de esta carpeta (D-023). Al
+arrancar, `arrancar.sh` aplica las migraciones, actualiza el grupo «Pastores»
+y levanta gunicorn. Para probar la imagen en tu computadora:
+
+```bash
+docker build -t grex-servidor .
+```
+
+### La primera vez
+
+1. En Railway, crea un proyecto: **Deploy from GitHub repo** → `grex-app`.
+2. En el servicio, en **Settings**:
+   - **Root Directory**: `servidor` (ahí está el `Dockerfile`).
+   - **Healthcheck Path**: `/salud/`.
+3. Agrega una base: **New → Database → PostgreSQL**.
+4. Agrega un volumen al servicio del servidor, montado en `/datos`.
+5. En **Variables** del servidor:
+
+   | Variable | Valor |
+   |---|---|
+   | `SECRET_KEY` | una nueva: `python -c "import secrets; print(secrets.token_urlsafe(50))"` |
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (la referencia a la base) |
+   | `ALLOWED_HOSTS` | `api.tudominio.com,healthcheck.railway.app` |
+   | `CSRF_TRUSTED_ORIGINS` | `https://api.tudominio.com` |
+   | `MEDIA_ROOT` | `/datos/media` |
+   | `TIME_ZONE` | `America/Cancun` |
+   | `NUM_PROXIES` | `1` (el proxy de Railway; sin esto el límite de intentos se puede saltar) |
+   | `PRIVACIDAD_DOMICILIO` | domicilio del responsable, para el aviso de privacidad |
+   | `PRIVACIDAD_CORREO` | correo para las solicitudes de privacidad |
+
+   `DEBUG=False` y `FORZAR_HTTPS=True` ya vienen en el `Dockerfile`.
+   `healthcheck.railway.app` es el nombre con el que Railway revisa `/salud/`.
+6. En **Settings → Networking → Custom Domain**, agrega `api.tudominio.com` y
+   crea en tu proveedor de dominio el registro CNAME que te indique Railway.
+7. Crea tu cuenta de administrador técnico desde tu computadora, con la CLI
+   de Railway:
+
+   ```bash
+   railway link
+   railway run python manage.py createsuperuser
+   ```
+
+   Nunca corras `cargar_demo` ni `cargar_realista` en el servidor real.
+8. Comprueba el límite de intentos: equivócate de contraseña 31 veces seguidas
+   desde tu computadora. El intento 31 debe responder 429, y desde otro
+   celular (con datos móviles) debe poder entrar. Si también al otro celular le
+   sale 429, Railway tiene más de un proxy: sube `NUM_PROXIES` a `2`.
+
+### Recordatorios diarios
+
+Crea en el mismo proyecto un segundo servicio con el mismo repositorio, las
+mismas variables y el volumen sin montar, con:
+
+- **Cron Schedule**: `0 12 * * *` (las 7:00 en Cancún, que está en UTC-5 todo el año; Railway usa UTC).
+- **Custom Start Command**: `python manage.py enviar_recordatorios`.
+
+### Aviso de privacidad
+
+El aviso integral se publica en `https://api.tudominio.com/privacidad/` (D-024).
+Esa misma dirección es la que pide Google Play. Mientras falten
+`PRIVACIDAD_DOMICILIO` o `PRIVACIDAD_CORREO`, la página muestra «[PENDIENTE]»
+en rojo. Si cambias el texto, sube la versión en `AVISO_PRIVACIDAD` de
+`config/settings.py` y el resumen en `strings.xml` de la app.
+
+### Respaldos diarios (D-025)
+
+Cada noche, el servicio de `respaldos/` saca una copia de la base, comprueba
+que salió completa, la cifra con tu llave pública y la sube a Cloudflare R2.
+Si algo falla, la ejecución sale en rojo en Railway y no se sube nada.
+
+**Una sola vez:**
+
+1. En tu Mac, crea la llave: `brew install age` y luego
+   `age-keygen -o grex-llave-respaldos.txt`. El archivo es la **llave privada**:
+   guárdalo en tu gestor de contraseñas y en una USB. **Si se pierde, los
+   respaldos ya no se pueden abrir.** Nunca la subas a Railway ni a git. La
+   línea `# public key: age1…` es la llave pública.
+2. En Cloudflare, en **R2**, crea el bucket `grex-respaldos`. En **Settings →
+   Object lifecycle rules**, agrega una regla para borrar los objetos a los
+   30 días; el aviso de privacidad promete ese plazo.
+3. En **R2 → Manage API tokens**, crea un token con permiso **Object Read &
+   Write** solo para ese bucket. Anota el *Access Key ID*, el *Secret Access
+   Key* y el *endpoint* (`https://<id>.r2.cloudflarestorage.com`).
+4. En Railway, crea un servicio nuevo con el mismo repositorio:
+   - **Root Directory**: `servidor/respaldos`
+   - **Cron Schedule**: `0 8 * * *` (las 3:00 en Cancún)
+   - **Variables**: `DATABASE_URL=${{Postgres.DATABASE_URL}}`,
+     `RESPALDO_LLAVE_PUBLICA` (la `age1…`), `R2_ENDPOINT`, `R2_BUCKET`,
+     `R2_ACCESS_KEY_ID` y `R2_SECRET_ACCESS_KEY`.
+5. Revisa la versión de PostgreSQL de Railway (`SELECT version();`). Si no es
+   la 17, cambia `PG_VERSION` en `respaldos/Dockerfile`.
+
+**Restaurar** (en una base nueva y vacía; nunca sobre la que está en uso sin
+haberlo probado antes):
+
+```bash
+age -d -i grex-llave-respaldos.txt grex-AAAA-MM-DDTHHMMZ.sql.gz.age | gunzip | psql "<DATABASE_URL de la base nueva>"
+```
+
+Una vez al mes, restaura el último respaldo en una base de prueba: un
+respaldo que nunca se probó no es un respaldo.
+
+Pendiente: los flyers (volumen `/datos/media`) no entran en este respaldo.
+Si se pierden, se pueden volver a subir; los datos de las personas no.
+
 ## Lo que sigue
 
-- Redactar el aviso de privacidad y mostrarlo en la app antes de registrarse.
-- Elegir dónde se va a alojar el servidor.
+- Revisar el aviso de privacidad con alguien que sepa del tema (D-024).
 - Configurar Firebase Cloud Messaging y probar el modo `fcm`.
-- Empezar la app de Android (Kotlin + Jetpack Compose).

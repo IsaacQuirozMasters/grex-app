@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+{% comment %}
+Aviso de privacidad integral de Grex (LFPDPPP, DOF 20-03-2025, arts. 8, 15 y 16).
+La app muestra el aviso simplificado al registrarse y enlaza a esta página.
+Si cambias el texto, sube AVISO_PRIVACIDAD["version"] en settings.py: cada
+cuenta guarda la versión que aceptó. Si agregas una finalidad o un dato
+sensible, hay que volver a pedir el consentimiento (art. 11).
+{% endcomment %}
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de privacidad · Grex</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
+           color: #1f2a2e; background: #fafaf7; margin: 0; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; }
+    .fecha { color: #5d6b70; margin-top: 0; }
+    .pendiente { background: #fde8e8; color: #9b1c1c; padding: 0 .25rem; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid #e3e3dc; }
+    th { background: #f0f0ea; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Aviso de privacidad integral de Grex</h1>
+  <p class="fecha">Versión {{ aviso.version }}</p>
+
+  <p>Grex es una app para organizar la vida de la iglesia: cultos y puestos,
+  turnos de limpieza y talentos, avisos de inasistencia, anuncios y una agenda
+  para oyentes. Este aviso explica qué datos tuyos guardamos, para qué, quién
+  los ve y cómo puedes pedir que los corrijamos o los borremos.</p>
+
+  <h2>1. Quién es el responsable de tus datos</h2>
+  <p><strong>{{ aviso.responsable }}</strong>, persona física, quien desarrolla y
+  administra Grex, es el responsable del tratamiento de tus datos personales.</p>
+  <p>Domicilio:
+    {% if aviso.domicilio %}{{ aviso.domicilio }}{% else %}<span class="pendiente">[PENDIENTE: domicilio]</span>{% endif %}.<br>
+  Correo para todo lo relacionado con tus datos:
+    {% if aviso.correo %}<a href="mailto:{{ aviso.correo }}">{{ aviso.correo }}</a>{% else %}<span class="pendiente">[PENDIENTE: correo]</span>{% endif %}.</p>
+
+  <h2>2. Qué datos guardamos</h2>
+  <table>
+    <tr><th>Tipo</th><th>Datos</th></tr>
+    <tr><td>Identificación y contacto</td>
+        <td>Nombre, apellidos (opcional), número de celular y contraseña. La contraseña se guarda
+        cifrada: nadie puede leerla, tampoco el responsable.</td></tr>
+    <tr><td>Opcionales</td>
+        <td>Fecha de nacimiento, y si quieres que los demás vean tu cumpleaños y tu año de nacimiento.</td></tr>
+    <tr><td><strong>Sensibles: creencias religiosas</strong></td>
+        <td>La iglesia a la que perteneces, los ministerios en los que participas y tu rol en ellos,
+        tus puestos en los cultos, tus turnos de ayuno y tus turnos de limpieza y talentos
+        (incluido lo que escribas sobre lo que vas a cocinar).</td></tr>
+    <tr><td><strong>Sensibles: salud</strong></td>
+        <td>Cuando avisas que no podrás asistir, el motivo es opcional. Si eliges «Salud» o escribes
+        un comentario, ese dato puede revelar tu estado de salud.</td></tr>
+    <tr><td>Técnicos</td>
+        <td>El identificador de tu celular para enviarte notificaciones; los registros del servidor
+        (dirección IP, fecha y qué pantalla se pidió), que sirven para la seguridad; y una bitácora
+        de cambios (quién cambió qué y cuándo), que nunca guarda contraseñas.</td></tr>
+  </table>
+  <p>No guardamos el dinero de los talentos ni de las ofrendas, tu ubicación, tus contactos
+  ni tus fotos. La app es solo para personas mayores de 18 años: no registramos menores.</p>
+
+  <h2>3. Para qué usamos tus datos</h2>
+  <p>Todos estos usos son necesarios para que la app funcione, y para ellos pedimos tu consentimiento:</p>
+  <ul>
+    <li>Crear tu cuenta y que un pastor de tu iglesia la apruebe.</li>
+    <li>Mostrarte el calendario, tus puestos y tus turnos, y que puedas confirmarlos o pedir cambio.</li>
+    <li>Hacer llegar tus avisos de inasistencia solo a quien debe saberlo.</li>
+    <li>Que los líderes y pastores repartan puestos y turnos.</li>
+    <li>Enviarte anuncios y notificaciones de la iglesia.</li>
+    <li>Proteger la app: limitar los intentos de inicio de sesión y saber quién hizo cada cambio.</li>
+  </ul>
+  <p>No usamos tus datos para publicidad, no los vendemos y no hacemos perfiles de ti. Si un día
+  quisiéramos usarlos para algo distinto, te pediremos tu consentimiento otra vez.</p>
+
+  <h2>4. Quién ve tus datos dentro de la app</h2>
+  <p>El principio de Grex es <em>cuidar, no vigilar</em>: lo tuyo lo ves tú y quien te cuida directamente.</p>
+  <ul>
+    <li>Los <strong>oyentes</strong> (personas sin cuenta) solo ven horarios y anuncios públicos, nunca nombres.</li>
+    <li>Los <strong>miembros</strong> de tu iglesia ven quién tiene cada puesto y cada turno, y tu cumpleaños
+    solo si decidiste mostrarlo.</li>
+    <li>El <strong>motivo y el comentario</strong> de un aviso de inasistencia los ven solo tú, el líder del
+    ministerio que organiza el evento y los pastores. Las notificaciones nunca llevan el motivo.</li>
+    <li>Si ya hiciste un turno lo ven solo tú, tu líder y los pastores.</li>
+    <li>Quién tomó cada turno de ayuno lo ven solo tú, el líder que organiza y los pastores.</li>
+    <li>Nadie de otra iglesia ve tus datos.</li>
+    <li>El responsable, como administrador técnico, puede acceder a la base de datos solo para mantener la app y
+    atender tus solicitudes.</li>
+  </ul>
+
+  <h2>5. Tu consentimiento</h2>
+  <p>Como guardamos datos sensibles, necesitamos tu consentimiento expreso y por escrito (art. 8 de la Ley Federal
+  de Protección de Datos Personales en Posesión de los Particulares). Lo das al marcar la casilla del aviso de
+  privacidad cuando pides tu cuenta con tu celular y tu contraseña. Guardamos la fecha y la versión del aviso
+  que aceptaste.</p>
+
+  <h2>6. Quién más trata tus datos por nuestra cuenta</h2>
+  <p>Para que la app funcione usamos estos proveedores. Solo guardan o procesan tus datos por encargo nuestro;
+  no pueden usarlos para nada más (son «personas encargadas», según la ley):</p>
+  <ul>
+    <li><strong>Railway</strong>: los servidores donde viven la app y la base de datos, en Estados Unidos.</li>
+    <li><strong>Google Firebase Cloud Messaging</strong>: entrega las notificaciones a tu celular. Recibe el
+    identificador de tu celular y el texto de la notificación, que nunca incluye el motivo de una inasistencia.</li>
+    <li><strong>Cloudflare</strong>: guarda las copias de respaldo, cifradas, en servidores fuera de México.</li>
+  </ul>
+  <p>No transferimos tus datos a ninguna otra persona o empresa, salvo que una autoridad lo pida conforme a la ley.</p>
+
+  <h2>7. Cómo limitar el uso de tus datos</h2>
+  <ul>
+    <li>Tu cumpleaños solo se muestra si tú lo decides, y el año solo si también lo eliges.</li>
+    <li>El motivo de una inasistencia es opcional: puedes elegir «Prefiero no decir».</li>
+    <li>Puedes apagar las notificaciones de Grex en los ajustes de tu celular.</li>
+    <li>Puedes escribirnos al correo de arriba para pedir que limitemos algún uso de tus datos.</li>
+  </ul>
+
+  <h2>8. Tus derechos: acceso, rectificación, cancelación y oposición</h2>
+  <p>Puedes pedir en cualquier momento <strong>conocer</strong> tus datos, <strong>corregirlos</strong>,
+  <strong>borrarlos</strong> u <strong>oponerte</strong> a algún uso, y también <strong>retirar tu
+  consentimiento</strong>. Escríbenos al correo de arriba con:</p>
+  <ul>
+    <li>tu nombre y el celular con el que te registraste;</li>
+    <li>qué derecho quieres ejercer y sobre qué datos;</li>
+    <li>una identificación oficial, o la de tu representante y el documento que lo acredite.</li>
+  </ul>
+  <p>Te responderemos en un máximo de <strong>20 días</strong>, y si procede, lo haremos efectivo dentro de los
+  <strong>15 días</strong> siguientes. Es gratis. Si pides borrar tus datos o retiras tu consentimiento, borramos
+  tu cuenta y su bitácora; ya no podrás usar la app, pero podrás volver a pedir una cuenta cuando quieras.</p>
+
+  <h2>9. Cuánto tiempo guardamos tus datos</h2>
+  <p>Mientras tu cuenta exista. Si se borra, tus datos se quitan de la app, y de las copias de respaldo a más tardar
+  en 30 días, cuando esas copias se eliminan.</p>
+
+  <h2>10. Cambios a este aviso</h2>
+  <p>Si cambiamos este aviso, publicaremos la nueva versión en esta misma página con su fecha y te lo avisaremos
+  dentro de la app. Si el cambio agrega un uso nuevo o un dato sensible, te pediremos tu consentimiento otra vez.</p>
+
+  <h2>11. Autoridad</h2>
+  <p>Si crees que no se respetaron tus derechos, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno,
+  la autoridad en protección de datos personales.</p>
+</main>
+</body>
+</html>
